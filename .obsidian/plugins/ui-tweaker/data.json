@@ -224,6 +224,13 @@
       "ariaLabel": "全部折叠",
       "type": "external",
       "hidden": false
+    },
+    {
+      "id": "external--;6",
+      "name": "筛选",
+      "ariaLabel": "筛选",
+      "type": "external",
+      "hidden": false
     }
   ],
   "nativeExplorerButtonColors": {},

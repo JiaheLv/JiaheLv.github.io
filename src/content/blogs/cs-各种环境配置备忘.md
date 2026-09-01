@@ -5,7 +5,6 @@ updateDate: 2026-08-10
 description: 主要记录计算机科学与技术、Windows系统等各种系统设置、环境配置的操作步骤
 heroImage: ""
 tags:
-  - 杂记
   - 计算机
   - Windows
   - 环境配置

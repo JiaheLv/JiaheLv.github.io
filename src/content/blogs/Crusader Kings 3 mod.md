@@ -1,12 +1,15 @@
 ---
-title: "Crusader Kings 3 Mod"
-description: "Crusader Kings 3 Mod 备忘录"
+title: Crusader Kings 3 Mod
+description: Crusader Kings 3 Mod 备忘录
 pubDate: 2023-10-20
 heroImage: ""
-tags: ["杂记", "游戏", "Mod"]
-categories: ["杂记"]
-subject: "游戏"
-location: "Tianjin, China"
+tags:
+  - 游戏
+  - Mod
+categories:
+  - 杂记
+subject: 游戏
+location: Tianjin, China
 ---
 
 ## CK3 mod 顺序列表

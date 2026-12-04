@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        'theme-highlight': 'rgba(255, 191, 112, 0.35)',
-        'tag-highlight': 'rgba(183, 105, 42, 0.52)',
-        'tag-highlight-strong': 'rgba(163, 91, 33, 0.60)',
+        'theme-highlight': 'rgba(255, 191, 112, 0.42)',
+        'tag-highlight': 'rgba(214, 150, 84, 0.28)',
+        'tag-highlight-strong': 'rgba(183, 105, 42, 0.45)',
       },
       typography: {
         DEFAULT: {
@@ -72,9 +72,9 @@ export default {
             '--tw-prose-quote-borders': '#a66a36',
             '--tw-prose-captions': '#000000',
             '--tw-prose-kbd': '#000000',
-            '--tw-prose-code': '#000000',
-            '--tw-prose-pre-code': '#e1e4e8',
-            '--tw-prose-pre-bg': 'rgba(166, 93, 36, 0.8)',
+            '--tw-prose-code': '#5a2408',
+            '--tw-prose-pre-code': '#ebdbb2',
+            '--tw-prose-pre-bg': '#33231a',
             '--tw-prose-th-borders': 'rgba(109, 72, 41, 0.5)',
             '--tw-prose-td-borders': 'rgba(109, 72, 41, 0.28)',
             color: '#000000',
@@ -118,18 +118,18 @@ export default {
               fontWeight: '600',
             },
             code: {
-              color: '#000000',
-              backgroundColor: 'rgba(183, 105, 42, 0.16)',
-              borderColor: 'rgba(166, 106, 54, 0.28)',
+              color: '#5a2408',
+              backgroundColor: 'rgba(183, 105, 42, 0.15)',
+              borderColor: 'rgba(125, 69, 29, 0.32)',
               borderWidth: '1px',
               borderRadius: '0.3rem',
               padding: '0.15rem 0.35rem',
               fontWeight: '500',
             },
             pre: {
-              color: '#e1e4e8',
-              backgroundColor: 'rgba(166, 93, 36, 0.8)',
-              borderColor: 'rgba(125, 69, 29, 0.55)',
+              color: '#ebdbb2',
+              backgroundColor: '#33231a',
+              borderColor: 'rgba(74, 44, 22, 0.9)',
               borderWidth: '1px',
               borderRadius: '0.5rem',
               boxShadow: '0 8px 24px -18px rgba(45, 27, 16, 0.75)',
@@ -147,24 +147,6 @@ export default {
             },
             table: {
               color: '#000000',
-            },
-            thead: {
-              backgroundColor: 'rgba(255, 191, 112, 0.16)',
-            },
-            th: {
-              color: '#000000',
-              borderBottomColor: 'rgba(109, 72, 41, 0.5)',
-            },
-            td: {
-              borderBottomColor: 'rgba(109, 72, 41, 0.28)',
-              borderBottomWidth: '1.5px',
-            },
-            'tbody tr': {
-              transitionProperty: 'background-color',
-              transitionDuration: '150ms',
-            },
-            'tbody tr:hover': {
-              backgroundColor: 'rgba(255, 191, 112, 0.12)',
             },
           },
         },

@@ -31,10 +31,10 @@ const topTags = tags.slice(0, 12);
   {topTags.map(tag => (
     <a 
       href={getLink(`/tags/${tag.name.toLowerCase().replace(/\s+/g, '-')}`)}
-      class="rounded-full bg-tag-highlight px-3 py-1 text-sm text-[#332113] transition-colors hover:bg-tag-highlight-strong hover:text-black"
+      class="rounded-full tag-chip px-3 py-1 text-sm"
     >
       {tag.name}
-      <span class="ml-1 text-slate-500 text-xs">({tag.count})</span>
+      <span class="ml-1 text-xs opacity-70">({tag.count})</span>
     </a>
   ))}
 </div>

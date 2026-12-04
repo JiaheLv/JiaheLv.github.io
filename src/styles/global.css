@@ -7,7 +7,7 @@
     --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-    
+
     scroll-behavior: smooth;
     scroll-padding-top: 2rem;
   }
@@ -15,7 +15,7 @@
     width: 100%;
     min-height: 100%;
   }
-  
+
   /* Keep the background fixed during touchpad scrolling. */
   html::before {
     content: '';
@@ -114,9 +114,27 @@
     @apply border-l-4 border-indigo-300 pl-4 py-1 italic;
   }
 
+  /* Parchment palette shared by the article body (code blocks, tables, footnotes). */
+  .prose-parchment {
+    --pp-ink: #1c120a;
+    --pp-accent: #7d451d;
+    --pp-accent-text: #5a2d0c;
+    --pp-rule: rgba(109, 72, 41, 0.3);
+    --pp-rule-faint: rgba(109, 72, 41, 0.18);
+    --pp-highlight: rgba(255, 191, 112, 0.35);
+
+    /* --code-surface: #33231a; */
+    --code-surface: rgba(51, 35, 26, 1);
+    --code-border: rgba(74, 44, 22, 0.9);
+    --code-text: #ebdbb2;
+    --code-chrome: rgba(255, 224, 194, 0.06);
+    --code-chrome-border: rgba(255, 224, 194, 0.13);
+    --code-muted: rgba(235, 219, 178, 0.4);
+  }
+
   /* Shiki emits its background inline, so the parchment code surface overrides it explicitly. */
   .prose-parchment pre.astro-code {
-    background-color: rgba(166, 93, 36, 0.8) !important;
+    background-color: var(--code-surface) !important;
   }
 
   .prose img {
@@ -126,54 +144,89 @@
 }
 
 @layer components {
-  .prose-parchment .code-block {
-    @apply relative my-[1.7em] overflow-hidden rounded-lg border shadow-[0_8px_24px_-18px_rgba(45,27,16,0.75)];
+  /* ---------- Tag chips (shared by every tag list on the site) ---------- */
+  .tag-chip {
+    @apply border bg-tag-highlight transition-colors duration-150;
 
-    border-color: rgba(125, 69, 29, 0.55);
-    background-color: rgba(166, 93, 36, 0.8);
+    color: #5a2d0c;
+    border-color: rgba(125, 69, 29, 0.45);
+  }
+
+  a.tag-chip:hover {
+    @apply bg-tag-highlight-strong;
+
+    color: #2b1608;
+    border-color: rgba(107, 58, 22, 0.85);
+  }
+
+  .tag-chip__count {
+    color: #fff3e2;
+    background-color: rgba(125, 69, 29, 0.85);
+  }
+
+  /* ---------- Code blocks ---------- */
+  .prose-parchment pre {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    tab-size: 4;
+  }
+
+  .prose-parchment :not(pre) > code {
+    font-size: 0.875em;
+  }
+
+  .prose-parchment a code {
+    color: inherit;
+  }
+
+  .prose-parchment .code-block {
+    @apply relative my-[1.7em] overflow-hidden rounded-lg border shadow-[0_10px_24px_-16px_rgba(45,27,16,0.85)];
+
+    border-color: var(--code-border);
+    background-color: var(--code-surface);
   }
 
   .prose-parchment .code-block__toolbar {
-    @apply flex h-11 items-center justify-between border-b px-3;
+    @apply flex h-10 items-center justify-between border-b px-3;
 
-    border-color: rgba(255, 224, 194, 0.18);
-    background-color: rgba(76, 38, 16, 0.22);
+    border-color: var(--code-chrome-border);
+    background-color: var(--code-chrome);
   }
 
   .prose-parchment .code-block__language {
-    @apply min-w-0 truncate font-mono text-xs font-semibold uppercase tracking-normal;
+    @apply min-w-0 truncate font-mono text-xs font-semibold uppercase tracking-wider;
 
-    color: rgba(255, 239, 220, 0.78);
+    color: rgba(240, 205, 160, 0.82);
   }
 
   .prose-parchment .code-block__icon-button {
-    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors duration-150;
+    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors duration-150;
 
-    color: rgba(255, 242, 226, 0.88);
-    border-color: rgba(255, 226, 198, 0.24);
-    background-color: rgba(255, 231, 205, 0.1);
+    color: rgba(255, 242, 226, 0.82);
+    border-color: rgba(255, 226, 198, 0.2);
+    background-color: rgba(255, 231, 205, 0.07);
   }
 
   .prose-parchment .code-block__icon-button:hover {
     color: #fff8ef;
-    background-color: rgba(255, 231, 205, 0.2);
+    background-color: rgba(255, 231, 205, 0.18);
   }
 
   .prose-parchment .code-block__icon-button:focus-visible,
   .prose-parchment .code-block__toggle:focus-visible {
-    @apply outline-none ring-2 ring-[#ffe0bd] ring-offset-2 ring-offset-[#7d451d];
+    @apply outline-none ring-2 ring-[#ffe0bd] ring-offset-2 ring-offset-[#33231a];
   }
 
   .prose-parchment .code-block[data-copy-state='copied'] .code-block__icon-button {
-    color: #fff8ef;
-    border-color: rgba(255, 232, 207, 0.45);
-    background-color: rgba(92, 54, 27, 0.38);
+    color: #f4f2c4;
+    border-color: rgba(184, 187, 38, 0.6);
+    background-color: rgba(152, 151, 26, 0.3);
   }
 
   .prose-parchment .code-block[data-copy-state='error'] .code-block__icon-button {
-    color: #fff1e5;
-    border-color: rgba(255, 209, 177, 0.55);
-    background-color: rgba(104, 36, 19, 0.42);
+    color: #ffe3da;
+    border-color: rgba(251, 73, 52, 0.6);
+    background-color: rgba(204, 36, 29, 0.32);
   }
 
   .prose-parchment .code-block__viewport {
@@ -181,7 +234,7 @@
   }
 
   .prose-parchment .code-block pre.astro-code {
-    @apply m-0 rounded-none border-0 px-4 pb-[1.1rem] pt-4 shadow-none;
+    @apply m-0 rounded-none border-0 px-4 pb-4 pt-3.5 shadow-none;
 
     background-color: transparent !important;
   }
@@ -197,11 +250,11 @@
     content: counter(code-line);
     counter-increment: code-line;
     display: inline-block;
-    width: 2.75rem;
+    width: 2.5rem;
     margin-right: 1rem;
-    padding-right: 0.85rem;
-    color: rgba(255, 231, 207, 0.58);
-    border-right: 1px solid rgba(255, 224, 194, 0.2);
+    padding-right: 0.8rem;
+    color: var(--code-muted);
+    border-right: 1px solid var(--code-chrome-border);
     font-variant-numeric: tabular-nums;
     text-align: right;
     user-select: none;
@@ -213,33 +266,179 @@
     right: 0;
     bottom: 0;
     left: 0;
-    height: 2.5rem;
+    height: 3rem;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(166, 93, 36, 0), rgba(119, 60, 25, 0.68));
+    background: linear-gradient(to bottom, rgba(51, 35, 26, 0), rgba(51, 35, 26, 0.96));
   }
 
   .prose-parchment .code-block__footer {
-    @apply flex h-11 items-center justify-center border-t px-3;
+    @apply flex h-10 items-center justify-center border-t px-3;
 
-    border-color: rgba(255, 224, 194, 0.18);
-    background-color: rgba(76, 38, 16, 0.18);
+    border-color: var(--code-chrome-border);
+    background-color: var(--code-chrome);
   }
 
   .prose-parchment .code-block__toggle {
-    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-semibold tracking-normal transition-colors duration-150;
+    @apply inline-flex h-7 items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-semibold tracking-normal transition-colors duration-150;
 
-    color: rgba(255, 242, 226, 0.9);
-    border-color: rgba(255, 226, 198, 0.24);
-    background-color: rgba(255, 231, 205, 0.1);
+    color: rgba(255, 242, 226, 0.88);
+    border-color: rgba(255, 226, 198, 0.2);
+    background-color: rgba(255, 231, 205, 0.07);
   }
 
   .prose-parchment .code-block__toggle:hover {
     color: #fff8ef;
-    background-color: rgba(255, 231, 205, 0.2);
+    background-color: rgba(255, 231, 205, 0.18);
   }
 
+  /* ---------- Tables: newspaper-style ruled table ---------- */
   .prose-parchment table {
-    @apply block max-w-full overflow-x-auto;
+    /* Block + fit-content keeps wide tables scrollable while the rules hug the real table width. */
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: 1.6em;
+    margin-bottom: 1.6em;
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: var(--pp-ink);
+    border-top: 2px solid var(--pp-ink);
+    border-bottom: 2px solid var(--pp-ink);
+  }
+
+  .prose-parchment thead {
+    background-color: rgba(183, 105, 42, 0.2);
+    border-bottom: 0;
+  }
+
+  .prose-parchment thead th {
+    padding: 0.6em 1em;
+    font-weight: 700;
+    color: var(--pp-ink);
+    white-space: nowrap;
+    vertical-align: bottom;
+    border-bottom: 1.5px solid rgba(74, 44, 22, 0.75);
+  }
+
+  .prose-parchment tbody tr {
+    border-bottom: 0;
+    transition: background-color 150ms;
+  }
+
+  .prose-parchment tbody td {
+    padding: 0.55em 1em;
+    vertical-align: top;
+    border-bottom: 1px solid var(--pp-rule);
+  }
+
+  .prose-parchment tbody tr:last-child td {
+    border-bottom-width: 0;
+  }
+
+  .prose-parchment thead th + th,
+  .prose-parchment tbody td + td {
+    border-left: 1px solid var(--pp-rule-faint);
+  }
+
+  .prose-parchment tbody tr:nth-child(even) {
+    background-color: rgba(255, 214, 165, 0.2);
+  }
+
+  .prose-parchment tbody tr:hover {
+    background-color: var(--pp-highlight);
+  }
+
+  .prose-parchment table code {
+    white-space: nowrap;
+  }
+
+  /* ---------- Superscripts, subscripts and footnotes ---------- */
+  .prose-parchment sup,
+  .prose-parchment sub {
+    font-size: 0.72em;
+    line-height: 0;
+  }
+
+  .prose-parchment sup a[data-footnote-ref] {
+    display: inline-block;
+    min-width: 1.5em;
+    margin-inline: 0.15em;
+    padding: 0.05em 0.35em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    color: var(--pp-accent-text);
+    background-color: rgba(183, 105, 42, 0.2);
+    border: 1px solid rgba(125, 69, 29, 0.4);
+    border-radius: 999px;
+    scroll-margin-top: 6rem;
+  }
+
+  .prose-parchment sup a[data-footnote-ref]:hover,
+  .prose-parchment sup a[data-footnote-ref]:target {
+    color: #fff3e2;
+    background-color: var(--pp-accent);
+    border-color: #6b3a16;
+  }
+
+  .prose-parchment section[data-footnotes] {
+    margin-top: 2.5em;
+    padding-top: 1em;
+    font-size: 0.875em;
+    line-height: 1.65;
+    color: #3b2616;
+    border-top: 3px double rgba(28, 18, 10, 0.85);
+  }
+
+  .prose-parchment section[data-footnotes] ol {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .prose-parchment section[data-footnotes] li {
+    margin-top: 0.3em;
+    margin-bottom: 0.3em;
+    padding: 0.1em 0.4em;
+    border-radius: 0.3rem;
+    scroll-margin-top: 6rem;
+    transition: background-color 200ms;
+  }
+
+  .prose-parchment section[data-footnotes] li:target {
+    background-color: var(--pp-highlight);
+  }
+
+  .prose-parchment section[data-footnotes] li p {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .prose-parchment a[data-footnote-backref] {
+    margin-left: 0.25em;
+    font-family: var(--font-sans);
+    text-decoration: none;
+  }
+
+  /* ---------- Small inline elements ---------- */
+  .prose-parchment mark {
+    padding: 0.05em 0.25em;
+    color: inherit;
+    background-color: rgba(255, 191, 112, 0.6);
+    border-radius: 0.2rem;
+  }
+
+  .prose-parchment kbd {
+    padding: 0.1em 0.4em;
+    font-size: 0.82em;
+    color: var(--pp-ink);
+    background-color: rgba(255, 236, 210, 0.7);
+    border: 1px solid rgba(125, 69, 29, 0.5);
+    border-bottom-width: 2px;
+    border-radius: 0.3rem;
+    box-shadow: none;
   }
 
   /* Keep long URLs inside the article column as the viewport narrows. */
@@ -249,6 +448,10 @@
   }
 
   @media (max-width: 640px) {
+    .prose-parchment pre {
+      font-size: 0.8125rem;
+    }
+
     .prose-parchment .code-block__toolbar {
       @apply px-2.5;
     }
@@ -258,9 +461,14 @@
     }
 
     .prose-parchment .code-block pre.astro-code code > .line::before {
-      width: 2.3rem;
+      width: 2.1rem;
       margin-right: 0.7rem;
-      padding-right: 0.65rem;
+      padding-right: 0.6rem;
+    }
+
+    .prose-parchment thead th,
+    .prose-parchment tbody td {
+      padding-inline: 0.75em;
     }
   }
 }

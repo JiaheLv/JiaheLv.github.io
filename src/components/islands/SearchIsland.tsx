@@ -81,14 +81,14 @@ const SearchResultCard = React.memo(function SearchResultCard({
               <a
                 key={tag}
                 href={getLink(`/tags/${tag.toLowerCase().replace(/\s+/g, '-')}`)}
-                className="rounded-full bg-tag-highlight px-2 py-0.5 text-xs text-[#332113] transition-colors hover:bg-tag-highlight-strong hover:text-black"
+                className="rounded-full tag-chip px-2 py-0.5 text-xs"
               >
                 {tag}
               </a>
             ))}
             {post.tags.length > 3 && (
               <span
-                className="rounded-full bg-tag-highlight px-2 py-0.5 text-xs text-[#332113]"
+                className="rounded-full tag-chip px-2 py-0.5 text-xs"
               >
                 +{post.tags.length - 3}
               </span>

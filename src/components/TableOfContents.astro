@@ -41,7 +41,7 @@ const toc = headings
         <li
           data-toc-indicator
           aria-hidden="true"
-          class="pointer-events-none absolute -inset-x-1 top-0 z-0 h-0 rounded-lg bg-theme-highlight opacity-0 shadow-[0_6px_18px_-14px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-black/15 transition-[transform,height,opacity] duration-200 ease-out motion-reduce:transition-none"
+          class="pointer-events-none absolute -inset-x-1 top-0 z-0 h-0 rounded-lg bg-theme-highlight opacity-0 shadow-[inset_3px_0_0_0_#a66a36,0_6px_18px_-14px_rgba(45,27,16,0.6)] ring-1 ring-inset ring-[rgba(125,69,29,0.28)] transition-[transform,height,opacity] duration-200 ease-out motion-reduce:transition-none"
         ></li>
 
         {toc.map(heading => (
@@ -52,18 +52,18 @@ const toc = headings
               data-active="false"
               href={`#${heading.slug}`}
               title={heading.text}
-              class={`group flex min-h-9 min-w-0 items-center gap-2 rounded-lg py-1.5 pr-2 text-sm font-medium leading-snug text-[#333] no-underline transition-[color,transform] duration-150 hover:translate-x-px hover:text-black hover:no-underline data-[active=true]:font-semibold data-[active=true]:text-black ${heading.depth === 3 ? 'pl-5' : 'pl-2'}`}
+              class={`group flex min-h-9 min-w-0 items-center gap-2 rounded-lg py-1.5 pr-2 font-medium leading-snug no-underline transition-[color,transform] duration-150 hover:translate-x-px hover:text-[#1c120a] hover:no-underline data-[active=true]:font-semibold data-[active=true]:text-[#1c120a] ${heading.depth === 3 ? 'pl-5 text-[0.8125rem] text-[#5c4028]' : 'pl-2 text-sm text-[#3b2616]'}`}
             >
               {heading.badge !== null ? (
                 <span
                   aria-hidden="true"
-                  class="grid size-[1.35rem] shrink-0 place-items-center rounded-md bg-[#a66a36] text-[0.68rem] font-bold leading-none text-[#fff0dc] shadow-sm transition-[background-color,box-shadow] group-data-[active=true]:bg-[#7d451d] group-data-[active=true]:shadow-md"
+                  class="grid size-[1.35rem] shrink-0 place-items-center rounded-md border border-[rgba(125,69,29,0.55)] bg-[rgba(183,105,42,0.2)] text-[0.68rem] font-bold leading-none text-[#5a2d0c] transition-[background-color,border-color,color] group-data-[active=true]:border-[#6b3a16] group-data-[active=true]:bg-[#7d451d] group-data-[active=true]:text-[#fff3e2]"
                 >
                   {heading.badge}
                 </span>
               ) : (
                 <span aria-hidden="true" class="grid size-[1.35rem] shrink-0 place-items-center">
-                  <span class="size-2 rounded-full bg-[#b98252] ring-2 ring-white/60 transition-[background-color,transform] group-data-[active=true]:scale-110 group-data-[active=true]:bg-[#8f5428]"></span>
+                  <span class="size-1.5 rounded-full bg-[#b98252] ring-2 ring-[rgba(255,236,210,0.75)] transition-[background-color,transform] group-data-[active=true]:scale-125 group-data-[active=true]:bg-[#7d451d]"></span>
                 </span>
               )}
 

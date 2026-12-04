@@ -32,7 +32,7 @@ export default defineConfig({
         [rehypeAutolinkHeadings, { behavior: 'append' }]
       ],
       shikiConfig: {
-        theme: 'material-theme-darker',
+        theme: 'gruvbox-dark-medium',
         langs: ['html', 'css', 'js', 'ts', 'jsx', 'tsx', 'json', 'bash', 'md'],
         wrap: true
       }
@@ -47,7 +47,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: 'shiki',
     shikiConfig: {
-      theme: 'material-theme-darker',
+      theme: 'gruvbox-dark-medium',
       wrap: true
     }
   },

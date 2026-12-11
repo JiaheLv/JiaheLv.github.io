@@ -23,7 +23,7 @@ const tags = Object.entries(combinedTagCounts).map(([name, count]) => ({ name, c
 // Sort by count (descending)
 tags.sort((a, b) => b.count - a.count);
 
-// Limit to top 15 tags
+// Limit to top 12 tags
 const topTags = tags.slice(0, 12);
 ---
 
